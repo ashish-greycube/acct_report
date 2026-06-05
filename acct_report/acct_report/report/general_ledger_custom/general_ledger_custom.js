@@ -216,9 +216,7 @@ frappe.query_reports["General Ledger Custom"] = {
 
 			let url = "/api/method/acct_report.api.prepare_gl_report_data_for_print";
 
-			frappe.msgprint("Please wait while the document is being prepared for reading.")
-
-			open_url_post(url, payload, false)
+			open_url_post(url, payload, true)
 		});
 	}
 };

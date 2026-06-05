@@ -52,9 +52,9 @@
                                 {{ item.bill_no or "" }}
                             {% endif %}
                         </td>
-                        <td>{{ "{:,.3f}".format(item.debit | float) if item.debit else "0.00" }}</td>
-                        <td>{{ "{:,.3f}".format(item.credit | float) if item.credit else "0.00" }}</td>
-                        <td>{{ "{:,.3f}".format(item.balance | float) if item.balance else "0.00" }}</td>
+                        <td>{{ "{:,.2f}".format(item.debit | float) if item.debit else "0.00" }}</td>
+                        <td>{{ "{:,.2f}".format(item.credit | float) if item.credit else "0.00" }}</td>
+                        <td>{{ "{:,.2f}".format(item.balance | float) if item.balance else "0.00" }}</td>
                     </tr>
                 {% endfor %}
             </table>
