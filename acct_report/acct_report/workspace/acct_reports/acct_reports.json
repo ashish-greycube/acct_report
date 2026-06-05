@@ -1,0 +1,58 @@
+{
+ "charts": [],
+ "content": "[{\"id\":\"8fwUV92a_b\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">ACCT Reports</span>\",\"col\":12}},{\"id\":\"d1ScHD_Z5T\",\"type\":\"card\",\"data\":{\"card_name\":\"Reports\",\"col\":4}}]",
+ "creation": "2026-06-05 08:52:27.999781",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "file",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "ACCT Reports",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Trial Balance Report",
+   "link_count": 0,
+   "link_to": "Trial Balance Custom",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "General Ledger Report",
+   "link_count": 0,
+   "link_to": "General Ledger Custom",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-06-05 08:54:32.986011",
+ "modified_by": "Administrator",
+ "module": "Acct Report",
+ "name": "ACCT Reports",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 39.0,
+ "shortcuts": [],
+ "title": "ACCT Reports"
+}

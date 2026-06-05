@@ -1,0 +1,67 @@
+<head>
+    <link href="{{ frappe.get_url() }}/assets/frappe/css/bootstrap.css" rel="stylesheet">
+    {{ include_style('print.bundle.css') }}
+</head>
+
+<style>
+    table, tr, td, th{
+        border: 1px solid #d1d8dd !important;
+    }
+    th{
+        background-color: #eee !important;
+    }
+    td, th {
+        vertical-align: top !important;
+        padding: 6px !important;
+    }
+</style>
+
+<body style="font-family: verdana !important;">
+    <ul>
+        {% for row in report_data %}
+        <center>
+            <h2>Statement of Account</h2>
+            <h3 style="font-weight: bold;">{{ row["account_name"] }}</h3>
+            <h4 style="font-weight: normal !important;">{{ row.date.from }} to {{ row.date.to }}</h4>
+        </center>
+
+        <hr>
+
+        <center>
+            <table style="width: 100%; border: 1px solid black;">
+                <tr style="border: 1px solid black;">
+                    <th style="width: 12%">Date</th>
+                    <th style="width: 15%">Reference</th>
+                    <th style="width: 25%">Remarks</th>
+                    <th style="width: 15%">Debit</th>
+                    <th style="width: 15%">Credit</th>
+                    <th style="width: 18%">Balance (Dr - Cr)</th>
+                </tr style="border: 1px solid black;">
+                {% for item in row["account_data"] %}
+                    <tr style="border: 1px solid black;">
+                        <td>{{ item.posting_date or "" }}</td>
+                        <td>
+                            {{ item.voucher_type or ""}} <br>
+                            {{ item.voucher_no or "" }}
+                        </td>
+                        <td>
+                            {% if item.account in ["'Opening'", "'Total'", "'Closing (Opening + Total)'"] %}
+                                <p style="font-weight: bold;">{{ item.account | replace("'", "") }}</p>
+                            {% else %}
+                                Remarks:    <br> 
+                                {{ item.bill_no or "" }}
+                            {% endif %}
+                        </td>
+                        <td>{{ "{:,.3f}".format(item.debit | float) if item.debit else "0.00" }}</td>
+                        <td>{{ "{:,.3f}".format(item.credit | float) if item.credit else "0.00" }}</td>
+                        <td>{{ "{:,.3f}".format(item.balance | float) if item.balance else "0.00" }}</td>
+                    </tr>
+                {% endfor %}
+            </table>
+        </center>
+
+            <!-- for page break after each item -->
+            <div style="page-break-after: always;"></div>
+        {% endfor %}
+    </ul>
+</body>
